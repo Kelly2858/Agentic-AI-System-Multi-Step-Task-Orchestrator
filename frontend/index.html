@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic AI — Task Orchestrator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="36" height="36" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="8" r="3.5" fill="url(#a)"/><circle cx="8" cy="24" r="3.5" fill="url(#b)"/><circle cx="24" cy="24" r="3.5" fill="url(#c)"/>
+                    <path d="M16 11.5L10 21M16 11.5L22 21M11 24H21" stroke="url(#d)" stroke-width="1.8" stroke-linecap="round"/>
+                    <defs><linearGradient id="a" x1="12" y1="4" x2="20" y2="12"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+                    <linearGradient id="b" x1="4" y1="20" x2="12" y2="28"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+                    <linearGradient id="c" x1="20" y1="20" x2="28" y2="28"><stop stop-color="#f472b6"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+                    <linearGradient id="d" x1="8" y1="12" x2="24" y2="24"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs>
+                </svg>
+                <span class="logo-text">Agentic<span class="accent">AI</span></span>
+            </div>
+            <div class="status-pill" id="system-status">
+                <span class="status-dot"></span>
+                <span class="status-text">Connecting...</span>
+            </div>
+        </header>
+
+        <!-- Input Section -->
+        <section class="card input-card" id="input-section">
+            <h2 class="card-title">What do you need?</h2>
+            <textarea id="task-input" class="textarea" placeholder="Describe your task here..." rows="5"></textarea>
+
+            <div class="input-actions">
+                <div class="char-count"><span id="char-count">0</span> / 5000</div>
+                <button id="submit-btn" class="btn-primary" onclick="submitTask()">
+                    <span class="btn-icon">→</span>
+                    <span class="btn-text">Execute</span>
+                    <span class="btn-loader" style="display:none"></span>
+                </button>
+            </div>
+
+            <div class="examples">
+                <button class="example-chip" onclick="useExample(this)">🔬 Compare Python vs Rust for microservices</button>
+                <button class="example-chip" onclick="useExample(this)">🌍 Climate change solutions action plan</button>
+                <button class="example-chip" onclick="useExample(this)">📊 Remote work vs office work analysis</button>
+            </div>
+        </section>
+
+        <!-- Pipeline -->
+        <section class="card" id="pipeline-section" style="display:none">
+            <div class="pipeline-top">
+                <h2 class="card-title">Pipeline</h2>
+                <span class="timer" id="pipeline-timer">0.0s</span>
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+                <span class="progress-pct" id="progress-text">0%</span>
+            </div>
+            <p class="pipeline-status" id="pipeline-status">Initializing...</p>
+            <div class="steps" id="steps-timeline"></div>
+        </section>
+
+        <!-- Result -->
+        <section class="card result-card" id="results-section" style="display:none">
+            <div class="result-top">
+                <h2 class="card-title">✨ Result</h2>
+                <div class="result-actions">
+                    <span class="result-meta" id="result-meta"></span>
+                    <button class="btn-ghost" id="copy-btn" onclick="copyResult()">📋 Copy</button>
+                </div>
+            </div>
+            <div class="result-body" id="result-content"></div>
+            <div class="stats-row" id="stats-grid"></div>
+            <button class="btn-outline" onclick="resetUI()">⟳ New Task</button>
+        </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
